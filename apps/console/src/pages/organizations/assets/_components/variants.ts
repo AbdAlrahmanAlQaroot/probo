@@ -26,6 +26,7 @@ export const inventoryAssetsPage = tv({
     back: "self-start",
     header: "flex flex-wrap items-start justify-between gap-4",
     intro: "flex min-w-0 flex-col gap-1",
+    heading: "whitespace-nowrap",
     title: "flex min-w-0 items-center gap-2.5",
     actions: "flex flex-wrap items-center gap-2",
     sections: "flex flex-col gap-8",
@@ -121,10 +122,11 @@ export const assetChangeLine = tv({
 export const assetRegionList = tv({
   slots: {
     empty: "flex flex-col items-center gap-3 px-6 py-12 text-center",
-    name: "flex min-w-0 items-center gap-2",
+    name: "flex min-w-0 items-center gap-2 whitespace-nowrap",
     mark: "relative z-1 shrink-0 pointer-events-auto",
     count: "tabular-nums",
     contentColumn: "whitespace-nowrap",
+    actionColumn: "sticky right-0 z-1 bg-sand-1 max-sm:border-l max-sm:border-sand-a3",
     confirm: "flex flex-col gap-2",
   },
 });

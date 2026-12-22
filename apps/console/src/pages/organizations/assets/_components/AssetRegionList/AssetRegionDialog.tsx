@@ -30,7 +30,7 @@ import type { AssetRegionDialogDeactivateMutation } from "#/__generated__/core/A
 import type { AssetRegionDialogRestoreMutation } from "#/__generated__/core/AssetRegionDialogRestoreMutation.graphql";
 import { useMutation } from "#/lib/relay/useMutation";
 
-import { assetKindLabel } from "../../_lib/assetKindLabel";
+import { assetKindCountLabel } from "../../_lib/assetKindLabel";
 import { assetRegionList } from "../variants";
 
 const deactivateAssetRegionMutation = graphql`
@@ -165,7 +165,7 @@ function kindLine(
     .sort((left, right) => right.count - left.count || left.kind.localeCompare(right.kind))
     .map(kind => t("regions.kindCount", {
       count: kind.count,
-      kind: assetKindLabel(kind.kind, t) ?? kind.kind,
+      kind: assetKindCountLabel(kind.kind, kind.count, t) ?? kind.kind,
     }))
     .join(", ");
 }

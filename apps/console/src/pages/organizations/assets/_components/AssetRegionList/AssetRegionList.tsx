@@ -69,7 +69,7 @@ export function AssetRegionList(props: AssetRegionListProps) {
   const organizationId = useOrganizationId();
   const actionRefs = useRef(new Map<string, HTMLButtonElement>());
   const [target, setTarget] = useState<AssetRegionDialogTarget | null>(null);
-  const { contentColumn } = assetRegionList();
+  const { actionColumn, contentColumn } = assetRegionList();
   const canDeactivate = organization.canDeleteAsset ?? false;
   const canRestore = organization.canUpdateAsset ?? false;
   const rows = organization.assetRegions;
@@ -103,14 +103,17 @@ export function AssetRegionList(props: AssetRegionListProps) {
             <TableColumnHeaderCell className={contentColumn()}>
               {t("list.columns.status")}
             </TableColumnHeaderCell>
-            <TableColumnHeaderCell className={contentColumn()}>
+            <TableColumnHeaderCell className={contentColumn()} justify="center">
               {t("list.statuses.active")}
             </TableColumnHeaderCell>
-            <TableColumnHeaderCell className={contentColumn()}>
+            <TableColumnHeaderCell className={contentColumn()} justify="center">
               {t("list.statuses.deactivated")}
             </TableColumnHeaderCell>
             {showActions && (
-              <TableColumnHeaderCell className={contentColumn()} justify="end">
+              <TableColumnHeaderCell
+                className={actionColumn({ className: contentColumn() })}
+                justify="end"
+              >
                 {t("regions.actions")}
               </TableColumnHeaderCell>
             )}

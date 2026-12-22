@@ -79,7 +79,7 @@ export function AssetRegionListItem(props: AssetRegionListItemProps) {
   } = props;
   const region = useFragment(assetRegionListItemFragment, assetRegionKey);
   const { t } = useTranslation("organizations/assets");
-  const { count, contentColumn, mark, name } = assetRegionList();
+  const { actionColumn, count, contentColumn, mark, name } = assetRegionList();
   const restoring = region.activeCount === 0;
   const canAct = restoring ? canRestore : canDeactivate;
   const actionCount = restoring ? region.deactivatedCount : region.activeCount;
@@ -120,19 +120,19 @@ export function AssetRegionListItem(props: AssetRegionListItemProps) {
       <TableCell className={contentColumn()}>
         <AssetStatusBadge status={restoring ? "DEACTIVATED" : "ACTIVE"} />
       </TableCell>
-      <TableCell className={contentColumn()}>
+      <TableCell className={contentColumn()} justify="center">
         <Text size={2} className={count()}>{region.activeCount}</Text>
       </TableCell>
-      <TableCell className={contentColumn()}>
+      <TableCell className={contentColumn()} justify="center">
         <Text size={2} className={count()}>{region.deactivatedCount}</Text>
       </TableCell>
       {(canDeactivate || canRestore) && (
-        <TableCell className={contentColumn()} justify="end">
+        <TableCell className={actionColumn({ className: contentColumn() })} justify="end">
           {canAct && actionCount > 0 && (
             <Button
               ref={onActionRef}
-              variant="outline"
-              color={restoring ? "green" : "neutral"}
+              variant="ghost"
+              color={restoring ? "green" : "red"}
               iconStart={restoring ? <PackageIcon /> : <ArchiveIcon />}
               aria-label={restoring
                 ? t("regions.restoreName", { region: region.region, account })

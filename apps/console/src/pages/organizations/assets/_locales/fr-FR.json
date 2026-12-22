@@ -384,6 +384,7 @@
   "regions": {
     "action": "Régions",
     "title": "Régions",
+    "summary": "Chaque ligne correspond à un compte et une région d'actifs découverts.",
     "back": "Actifs",
     "ignoresFilters": "Les filtres en cours sont ignorés.",
     "emptyTitle": "Pas encore de région",
@@ -409,7 +410,112 @@
     "otherActive_one": "1 actif de cette région est encore actif et le reste.",
     "otherActive_other": "{{count}} actifs de cette région sont encore actifs et le restent.",
     "kindCount_one": "{{count}} {{kind}}",
-    "kindCount_other": "{{count}} {{kind}}"
+    "kindCount_other": "{{count}} {{kind}}",
+    "kindPlurals": {
+      "aws": {
+        "apigateway": {
+          "rest_api": "API Gateway"
+        },
+        "cloudfront": {
+          "distribution": "Distributions CloudFront"
+        },
+        "dynamodb": {
+          "table": "Tables DynamoDB"
+        },
+        "ec2": {
+          "address": "Adresses IP Elastic",
+          "instance": "Instances EC2",
+          "internet_gateway": "Passerelles Internet",
+          "nat_gateway": "Passerelles NAT",
+          "security_group": "Groupes de sécurité",
+          "subnet": "Sous-réseaux",
+          "transit_gateway": "Passerelles de transit",
+          "vpc": "VPC",
+          "vpc_endpoint": "Points de terminaison VPC",
+          "vpc_peering_connection": "Connexions d'appairage VPC",
+          "vpn_connection": "Connexions VPN"
+        },
+        "ecs": {
+          "service": "Services ECS"
+        },
+        "eks": {
+          "cluster": "Clusters EKS"
+        },
+        "elasticloadbalancing": {
+          "load_balancer": "Équilibreurs de charge"
+        },
+        "lambda": {
+          "function": "Fonctions Lambda"
+        },
+        "rds": {
+          "db_automated_backup": "Sauvegardes automatiques RDS",
+          "db_instance": "Bases de données RDS",
+          "db_parameter_group": "Groupes de paramètres RDS",
+          "db_snapshot": "Instantanés RDS",
+          "db_subnet_group": "Groupes de sous-réseaux RDS"
+        },
+        "route53": {
+          "hosted_zone": "Zones hébergées Route 53"
+        },
+        "s3": {
+          "bucket": "Compartiments S3"
+        }
+      },
+      "azure": {
+        "compute": {
+          "disk": "Disques managés",
+          "virtual_machine": "Machines virtuelles"
+        },
+        "containerservice": {
+          "managed_cluster": "Clusters AKS"
+        },
+        "network": {
+          "backend_address_pool": "Pools d'adresses back-end",
+          "dns_zone": "Zones DNS",
+          "load_balancer": "Équilibreurs de charge",
+          "network_interface": "Interfaces réseau",
+          "network_security_group": "Groupes de sécurité réseau",
+          "public_ip_address": "Adresses IP publiques",
+          "subnet": "Sous-réseaux",
+          "virtual_network": "Réseaux virtuels"
+        },
+        "sql": {
+          "server": "Serveurs SQL"
+        },
+        "storage": {
+          "storage_account": "Comptes de stockage"
+        }
+      },
+      "gcp": {
+        "compute": {
+          "instance": "Instances Compute Engine",
+          "network": "Réseaux VPC",
+          "subnetwork": "Sous-réseaux",
+          "firewall": "Règles de pare-feu",
+          "route": "Routes",
+          "disk": "Disques persistants",
+          "address": "Adresses IP statiques",
+          "forwarding_rule": "Règles de transfert",
+          "backend_service": "Services de backend"
+        },
+        "storage": {
+          "bucket": "Compartiments Cloud Storage"
+        },
+        "sql": {
+          "instance": "Instances Cloud SQL"
+        },
+        "container": {
+          "cluster": "Clusters GKE"
+        },
+        "dns": {
+          "managed_zone": "Zones Cloud DNS"
+        }
+      },
+      "github": {
+        "organization": "Organisations",
+        "repository": "Dépôts"
+      }
+    }
   },
   "publishAssetListDialog": {
     "title": "Publier la liste des actifs",
