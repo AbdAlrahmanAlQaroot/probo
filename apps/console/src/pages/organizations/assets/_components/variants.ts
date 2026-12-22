@@ -121,6 +121,8 @@ export const assetChangeLine = tv({
 export const assetRegionList = tv({
   slots: {
     empty: "flex flex-col items-center gap-3 px-6 py-12 text-center",
+    name: "flex min-w-0 items-center gap-2",
+    mark: "relative z-1 shrink-0 pointer-events-auto",
     count: "tabular-nums",
     contentColumn: "whitespace-nowrap",
     confirm: "flex flex-col gap-2",

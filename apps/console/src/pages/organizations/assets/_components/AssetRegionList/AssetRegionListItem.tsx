@@ -32,6 +32,7 @@ import { graphql } from "relay-runtime";
 import type { AssetRegionListItem_assetRegion$key } from "#/__generated__/core/AssetRegionListItem_assetRegion.graphql";
 
 import { connectorAccountLabel } from "../../_lib/connectorAccountLabel";
+import { AssetProviderMark } from "../AssetProviderMark";
 import { AssetStatusBadge } from "../AssetStatusBadge";
 import { assetRegionList } from "../variants";
 
@@ -78,7 +79,7 @@ export function AssetRegionListItem(props: AssetRegionListItemProps) {
   } = props;
   const region = useFragment(assetRegionListItemFragment, assetRegionKey);
   const { t } = useTranslation("organizations/assets");
-  const { count, contentColumn } = assetRegionList();
+  const { count, contentColumn, mark, name } = assetRegionList();
   const restoring = region.activeCount === 0;
   const canAct = restoring ? canRestore : canDeactivate;
   const actionCount = restoring ? region.deactivatedCount : region.activeCount;
@@ -91,21 +92,29 @@ export function AssetRegionListItem(props: AssetRegionListItemProps) {
   const account = accountSuffix == null
     ? baseLabel
     : (baseLabel === "" ? accountSuffix : `${baseLabel} (${accountSuffix})`);
-  const provider = region.connectorAccount.connector?.displayName
-    ?? region.connectorAccount.connector?.provider
-    ?? null;
+  const provider = region.connectorAccount.connector?.provider ?? null;
+  const providerLabel = region.connectorAccount.connector?.displayName ?? null;
+  const providerName = providerLabel ?? provider;
 
   return (
     <TableRow align="center">
       <TableRowHeaderCell>
-        <Code size={2}>{region.region}</Code>
+        <span className={name()}>
+          <span className={mark()}>
+            <AssetProviderMark
+              provider={provider}
+              providerLabel={providerLabel}
+            />
+          </span>
+          <Code size={2}>{region.region}</Code>
+        </span>
       </TableRowHeaderCell>
       <TableCell className={contentColumn()}>
         <Text size={2}>{account === "" ? t("list.emptyValue") : account}</Text>
       </TableCell>
       {showProvider && (
         <TableCell className={contentColumn()}>
-          <Text size={2}>{provider ?? t("list.emptyValue")}</Text>
+          <Text size={2}>{providerName ?? t("list.emptyValue")}</Text>
         </TableCell>
       )}
       <TableCell className={contentColumn()}>
