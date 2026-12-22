@@ -55,6 +55,7 @@ export const inventoryAssetsPage = tv({
     skeletonTitle: "w-32",
     skeletonIntro: "w-80",
     skeletonAction: "w-28",
+    skeletonBack: "w-16",
   },
   variants: {
     pending: {
@@ -114,6 +115,15 @@ export const assetChangeLine = tv({
       removed: "bg-red-3 text-red-11",
       added: "bg-green-3 text-green-11",
     },
+  },
+});
+
+export const assetRegionList = tv({
+  slots: {
+    empty: "flex flex-col items-center gap-3 px-6 py-12 text-center",
+    count: "tabular-nums",
+    contentColumn: "whitespace-nowrap",
+    confirm: "flex flex-col gap-2",
   },
 });
 

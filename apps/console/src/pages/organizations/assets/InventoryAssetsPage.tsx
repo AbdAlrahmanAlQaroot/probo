@@ -18,7 +18,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import { ArchiveIcon, DotsThreeVerticalIcon, FileTextIcon, ListChecksIcon, PackageIcon, PlusIcon, SpinnerGapIcon, UploadSimpleIcon, UserCircleDashedIcon } from "@phosphor-icons/react";
+import { ArchiveIcon, DotsThreeVerticalIcon, FileTextIcon, GlobeIcon, ListChecksIcon, PackageIcon, PlusIcon, SpinnerGapIcon, UploadSimpleIcon, UserCircleDashedIcon } from "@phosphor-icons/react";
 import { useList, usePageTitle } from "@probo/hooks";
 import { hasThirdPartyLogo, ThirdPartyLogo } from "@probo/ui";
 import { Button } from "@probo/ui/src/v2/Button/Button";
@@ -321,7 +321,7 @@ export function InventoryAssetsPage(props: InventoryAssetsPageProps) {
         onVisibleAssetsChange: handleVisibleAssets,
       }
     : undefined;
-  const showRegions = view === "active" ? canDelete : canUpdate;
+  const showRegions = canDelete || canUpdate;
   const showActionsMenu = canCreate || canRefresh || showRegions;
   const selectLabel = selecting ? t("list.actions.doneSelecting") : t("list.actions.select");
   const kindChoices = kindOptions(organization.inventoryAssetKinds, kinds);
@@ -511,6 +511,7 @@ export function InventoryAssetsPage(props: InventoryAssetsPageProps) {
                 {canRefresh && <RefreshAssetInventoryItem onQueued={sync.queue} />}
                 {showRegions && (
                   <DropdownItem
+                    iconStart={<GlobeIcon />}
                     render={(
                       <Link
                         to={{

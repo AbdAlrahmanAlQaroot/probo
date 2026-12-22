@@ -24,6 +24,7 @@ import { Fragment } from "react";
 import { redirect } from "react-router";
 
 import { AssetDetailsPageSkeleton } from "./AssetDetailsPageSkeleton";
+import { AssetRegionsPageSkeleton } from "./AssetRegionsPageSkeleton";
 import { AssetsPageSkeleton } from "./AssetsPageSkeleton";
 import { NewAssetPageSkeleton } from "./NewAssetPageSkeleton";
 
@@ -57,7 +58,7 @@ export const assetRoutes = [
   },
   {
     path: "assets/regions",
-    Fallback: AssetsPageSkeleton,
+    Fallback: AssetRegionsPageSkeleton,
     Component: lazy(
       () => import("#/pages/organizations/assets/AssetRegionsPageLoader"),
     ),

@@ -25,7 +25,7 @@ import type { AssetRegionsPageQuery } from "#/__generated__/core/AssetRegionsPag
 import { useOrganizationId } from "#/hooks/useOrganizationId";
 
 import { AssetRegionsPage, assetRegionsPageQuery } from "./AssetRegionsPage";
-import { AssetsPageSkeleton } from "./AssetsPageSkeleton";
+import { AssetRegionsPageSkeleton } from "./AssetRegionsPageSkeleton";
 
 export default function AssetRegionsPageLoader() {
   const organizationId = useOrganizationId();
@@ -45,11 +45,11 @@ export default function AssetRegionsPageLoader() {
     : null;
 
   if (currentQueryRef == null) {
-    return <AssetsPageSkeleton />;
+    return <AssetRegionsPageSkeleton />;
   }
 
   return (
-    <Suspense fallback={<AssetsPageSkeleton />}>
+    <Suspense fallback={<AssetRegionsPageSkeleton />}>
       <AssetRegionsPage queryRef={currentQueryRef} onReload={reload} />
     </Suspense>
   );

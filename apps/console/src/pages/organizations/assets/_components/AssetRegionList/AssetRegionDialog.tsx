@@ -30,7 +30,8 @@ import type { AssetRegionDialogDeactivateMutation } from "#/__generated__/core/A
 import type { AssetRegionDialogRestoreMutation } from "#/__generated__/core/AssetRegionDialogRestoreMutation.graphql";
 import { useMutation } from "#/lib/relay/useMutation";
 
-import { assetKindLabel } from "../_lib/assetKindLabel";
+import { assetKindLabel } from "../../_lib/assetKindLabel";
+import { assetRegionList } from "../variants";
 
 const deactivateAssetRegionMutation = graphql`
   mutation AssetRegionDialogDeactivateMutation($input: SetAssetRegionStatusInput!) {
@@ -55,11 +56,11 @@ export interface AssetRegionDialogTarget {
   count: number;
   kinds: readonly { kind: string; count: number }[];
   otherCount: number;
+  mode: "deactivate" | "restore";
 }
 
 interface AssetRegionDialogProps {
   open: boolean;
-  mode: "deactivate" | "restore";
   organizationId: string;
   target: AssetRegionDialogTarget | null;
   onOpenChange: (open: boolean) => void;
@@ -67,29 +68,30 @@ interface AssetRegionDialogProps {
 }
 
 export function AssetRegionDialog(props: AssetRegionDialogProps) {
-  const { open, mode, organizationId, target, onOpenChange, onChanged } = props;
+  const { open, organizationId, target, onOpenChange, onChanged } = props;
   const { t } = useTranslation("organizations/assets");
   const toast = useToast();
   const [pending, setPending] = useState(false);
   const [deactivateRegion] = useMutation<AssetRegionDialogDeactivateMutation>(deactivateAssetRegionMutation);
   const [restoreRegion] = useMutation<AssetRegionDialogRestoreMutation>(restoreAssetRegionMutation);
-  const restoring = mode === "restore";
   // The parent clears target as soon as the dialog starts closing. Keep the
   // last target so the exit animation does not render an empty confirmation.
   const [shown, setShown] = useState(target);
   if (target != null && target !== shown) {
     setShown(target);
   }
+  const restoring = shown?.mode === "restore";
   const region = shown?.region ?? "";
   const account = shown?.account ?? "";
   const count = shown?.count ?? 0;
+  const { confirm } = assetRegionList();
 
   return (
     <ConfirmDialog
       open={open}
       title={restoring ? t("list.actions.restore") : t("list.actions.deactivate")}
       description={(
-        <div className="flex flex-col gap-2">
+        <div className={confirm()}>
           <Text>
             {restoring
               ? t("regions.restoreConfirm", { region, account, count })
@@ -127,7 +129,7 @@ export function AssetRegionDialog(props: AssetRegionDialogProps) {
               connectorAccountId: target.accountId,
               region: target.region,
             };
-            const updated = restoring
+            const updated = target.mode === "restore"
               ? (await restoreRegion(
                   { variables: { input } },
                   { errorToast: t("regions.restoreFailed") },
@@ -137,7 +139,7 @@ export function AssetRegionDialog(props: AssetRegionDialogProps) {
                   { errorToast: t("regions.deactivateFailed") },
                 )).deactivateAssetRegion.updatedCount;
             toast.add({
-              title: restoring
+              title: target.mode === "restore"
                 ? t("regions.restoredToast", { count: updated, region: target.region })
                 : t("regions.deactivatedToast", { count: updated, region: target.region }),
               type: "success",
