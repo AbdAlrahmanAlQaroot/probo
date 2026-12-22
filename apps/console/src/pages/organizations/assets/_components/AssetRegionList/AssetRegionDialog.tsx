@@ -92,17 +92,17 @@ export function AssetRegionDialog(props: AssetRegionDialogProps) {
       title={restoring ? t("list.actions.restore") : t("list.actions.deactivate")}
       description={(
         <div className={confirm()}>
-          <Text>
+          <Text size={2}>
             {restoring
               ? t("regions.restoreConfirm", { region, account, count })
               : t("regions.deactivateConfirm", { region, account, count })}
           </Text>
           {shown != null && shown.kinds.length > 0 && (
-            <Text>{kindLine(shown.kinds, t)}</Text>
+            <Text size={2}>{kindLine(shown.kinds, t)}</Text>
           )}
-          <Text>{t("regions.manualStay")}</Text>
+          <Text size={2}>{t("regions.manualStay")}</Text>
           {shown != null && shown.otherCount > 0 && (
-            <Text>
+            <Text size={2}>
               {restoring
                 ? t("regions.otherActive", { count: shown.otherCount })
                 : t("regions.otherDeactivated", { count: shown.otherCount })}
