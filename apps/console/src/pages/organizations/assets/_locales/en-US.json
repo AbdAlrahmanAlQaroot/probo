@@ -147,8 +147,7 @@
     },
     "placeholders": {
       "noThirdParties": "No third parties",
-      "noPeople": "No people",
-      "noThirdPartyMatches": "No third parties"
+      "noPeople": "No people"
     },
     "actions": {
       "add": "Add asset",
