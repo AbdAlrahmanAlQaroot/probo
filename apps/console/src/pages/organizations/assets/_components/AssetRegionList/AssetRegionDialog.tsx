@@ -19,11 +19,13 @@
 // SOFTWARE.
 
 import { ArchiveIcon, PackageIcon } from "@phosphor-icons/react";
+import { Badge } from "@probo/ui/src/v2/Badge/Badge";
 import { ConfirmDialog } from "@probo/ui/src/v2/Dialog/ConfirmDialog";
 import useToast from "@probo/ui/src/v2/Toaster/useToast";
+import { Code } from "@probo/ui/src/v2/typography/Code";
 import { Text } from "@probo/ui/src/v2/typography/Text";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { graphql } from "relay-runtime";
 
 import type { AssetRegionDialogDeactivateMutation } from "#/__generated__/core/AssetRegionDialogDeactivateMutation.graphql";
@@ -84,7 +86,11 @@ export function AssetRegionDialog(props: AssetRegionDialogProps) {
   const region = shown?.region ?? "";
   const account = shown?.account ?? "";
   const count = shown?.count ?? 0;
-  const { confirm } = assetRegionList();
+  const { confirm, kinds: kindChips } = assetRegionList();
+  const confirmComponents = {
+    region: <Code size={2} />,
+    count: <Text size={2} weight="bold" highContrast />,
+  };
 
   return (
     <ConfirmDialog
@@ -93,19 +99,36 @@ export function AssetRegionDialog(props: AssetRegionDialogProps) {
       description={(
         <div className={confirm()}>
           <Text size={2}>
-            {restoring
-              ? t("regions.restoreConfirm", { region, account, count })
-              : t("regions.deactivateConfirm", { region, account, count })}
+            <Trans
+              t={t}
+              i18nKey={restoring ? "regions.restoreConfirm" : "regions.deactivateConfirm"}
+              count={count}
+              values={{ region, account, count }}
+              components={confirmComponents}
+            />
           </Text>
           {shown != null && shown.kinds.length > 0 && (
-            <Text size={2}>{kindLine(shown.kinds, t)}</Text>
+            <div className={kindChips()}>
+              {sortedKinds(shown.kinds).map(kind => (
+                <Badge key={kind.kind} size={2} variant="soft" color="neutral">
+                  {t("regions.kindCount", {
+                    count: kind.count,
+                    kind: assetKindCountLabel(kind.kind, kind.count, t) ?? kind.kind,
+                  })}
+                </Badge>
+              ))}
+            </div>
           )}
           <Text size={2}>{t("regions.manualStay")}</Text>
           {shown != null && shown.otherCount > 0 && (
             <Text size={2}>
-              {restoring
-                ? t("regions.otherActive", { count: shown.otherCount })
-                : t("regions.otherDeactivated", { count: shown.otherCount })}
+              <Trans
+                t={t}
+                i18nKey={restoring ? "regions.otherActive" : "regions.otherDeactivated"}
+                count={shown.otherCount}
+                values={{ count: shown.otherCount }}
+                components={{ count: confirmComponents.count }}
+              />
             </Text>
           )}
         </div>
@@ -157,15 +180,9 @@ export function AssetRegionDialog(props: AssetRegionDialogProps) {
   );
 }
 
-function kindLine(
+function sortedKinds(
   kinds: readonly { kind: string; count: number }[],
-  t: ReturnType<typeof useTranslation>["t"],
-): string {
+): { kind: string; count: number }[] {
   return [...kinds]
-    .sort((left, right) => right.count - left.count || left.kind.localeCompare(right.kind))
-    .map(kind => t("regions.kindCount", {
-      count: kind.count,
-      kind: assetKindCountLabel(kind.kind, kind.count, t) ?? kind.kind,
-    }))
-    .join(", ");
+    .sort((left, right) => right.count - left.count || left.kind.localeCompare(right.kind));
 }
